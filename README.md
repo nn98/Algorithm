@@ -7,6 +7,7 @@
 - ###### [Solved](https://www.acmicpc.net/user/q9922000)
 - ###### [Classification Algorithm](https://github.com/nn98/Algorithm/tree/master/src/_Algorithm)   
 - ###### [Before Classification](https://github.com/nn98/Algorithm/tree/master/src/BaekJoon)   
+- ###### [풀이 명세](docs/PROBLEMS.md) · [분포](docs/DISTRIBUTION.md) · [취약점 분석](docs/ANALYSIS.md)   
 
 
 ## [Programmers](https://career.programmers.co.kr/pr/jkllhgb_7523)
