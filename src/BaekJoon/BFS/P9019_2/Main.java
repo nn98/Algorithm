@@ -1,0 +1,84 @@
+package BaekJoon.BFS.P9019_2;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.StringTokenizer;
+
+public class Main {
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        int N = Integer.parseInt(br.readLine());
+        String[] names = {"", "D", "S", "L", "R"};
+
+        for (int i = 0; i < N; i++) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int from = Integer.parseInt(st.nextToken());
+            int to = Integer.parseInt(st.nextToken());
+            String answer = "";
+            int[] visited = new int[10000];
+            Arrays.fill(visited, Integer.MAX_VALUE);
+            visited[from] = 0;
+
+            Queue<Point> queue = new LinkedList<>();
+            queue.add(new Point(from, 0, ""));
+
+            while (!queue.isEmpty()) {
+                Point start = queue.remove();
+                int startNumber = start.value;
+                int startCount = start.count;
+                String history = start.history;
+
+                if (visited[startNumber] < startCount) {
+                    continue;
+                }
+                if (startNumber == to) {
+                    answer = history;
+                    break; // 최단 경로 확정 시 즉시 종료
+                }
+
+                int nextCount = startCount + 1;
+                int[] nextNumbers = calculationStart(startNumber);
+                for (int nextIndex = 1; nextIndex <= 4; nextIndex++) {
+                    int next = nextNumbers[nextIndex - 1];
+                    if (visited[next] <= nextCount) {
+                        continue;
+                    }
+                    visited[next] = nextCount;
+                    queue.add(new Point(next, nextCount, history + names[nextIndex]));
+                }
+            }
+            bw.write(answer);
+            bw.newLine();
+        }
+
+        bw.flush();
+    }
+
+    private static int[] calculationStart(int start) {
+        int D = start * 2 % 10000;
+        int S = (start + 10000 - 1) % 10000;
+        int L = start / 1000 + start % 1000 * 10;
+        int R = start % 10 * 1000 + start / 10;
+        return new int[]{D, S, L, R};
+    }
+
+    private static class Point {
+        int value;
+        int count;
+        String history;
+
+        public Point(int value, int count, String history) {
+            this.value = value;
+            this.count = count;
+            this.history = history;
+        }
+    }
+}
